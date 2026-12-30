@@ -13,6 +13,7 @@ if not implementation.is_file():
     print(f"agent-run implementation is missing: {implementation}", file=sys.stderr)
     raise SystemExit(127)
 os.environ["AGENT_RUN_INVOKED_AS"] = Path(sys.argv[0]).name
+os.environ["AGENT_RUN_LAUNCHER"] = str(Path(__file__).resolve())
 sys.path.insert(0, str(implementation.parent))
 sys.argv[0] = str(implementation)
 runpy.run_path(str(implementation), run_name="__main__")
