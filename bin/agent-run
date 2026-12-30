@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""Small XDG-aware launcher for the agent-run implementation."""
+
+import os
+import runpy
+import sys
+from pathlib import Path
+
+home = Path(os.environ.get("HOME", str(Path.home()))).expanduser()
+data_home = Path(os.environ.get("XDG_DATA_HOME", str(home / ".local" / "share"))).expanduser()
+implementation = data_home / "agent-run" / "agent_run.py"
+if not implementation.is_file():
+    print(f"agent-run implementation is missing: {implementation}", file=sys.stderr)
+    raise SystemExit(127)
+os.environ["AGENT_RUN_INVOKED_AS"] = Path(sys.argv[0]).name
+sys.path.insert(0, str(implementation.parent))
+sys.argv[0] = str(implementation)
+runpy.run_path(str(implementation), run_name="__main__")
