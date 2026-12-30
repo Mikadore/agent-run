@@ -1,0 +1,20 @@
+# Python bytecode & test caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+
+# Private keys, credentials, and runtime config/state/cache
+*.pem
+*.key
+config.toml
+state.json
+installation-token.json
+*.lock
+tokens/
+git-config/
+gh-config/
+shim/
+backups/
